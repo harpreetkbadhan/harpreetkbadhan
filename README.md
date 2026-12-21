@@ -23,19 +23,19 @@ Fixes I got merged in projects I don't own: 20 across 11 projects, including Rea
 
 | Project | What I fixed |
 |---|---|
-| [**EAS CLI**](https://github.com/expo/eas-cli) ![stars](https://img.shields.io/github/stars/expo/eas-cli?style=flat-square&label=%E2%98%85&color=2563eb) | [#4983](https://github.com/expo/eas-cli/pull/4983) no more crash when `CI` is set to anything other than `true`, `false`, `1` or `0` |
-| [**React Native**](https://github.com/react/react-native) ![stars](https://img.shields.io/github/stars/react/react-native?style=flat-square&label=%E2%98%85&color=2563eb) | [#60323](https://github.com/react/react-native/pull/60323) iOS: no more NaN sent to CoreGraphics for an outset `boxShadow` with a negative spread on small views |
-| [**ECC**](https://github.com/affaan-m/ECC) ![stars](https://img.shields.io/github/stars/affaan-m/ECC?style=flat-square&label=%E2%98%85&color=2563eb) | [#4318](https://github.com/affaan-m/ECC/pull/4318) Codex now launches on Windows from npm and pnpm installs, in the order `cmd.exe` would use, without passing prompts through a shell |
-| [**React Native Firebase**](https://github.com/invertase/react-native-firebase) ![stars](https://img.shields.io/github/stars/invertase/react-native-firebase?style=flat-square&label=%E2%98%85&color=2563eb) | [#9524](https://github.com/invertase/react-native-firebase/pull/9524) storage, messaging and app-check types now resolve from their `types/*` paths |
-| [**BullMQ**](https://github.com/taskforcesh/bullmq) ![stars](https://img.shields.io/github/stars/taskforcesh/bullmq?style=flat-square&label=%E2%98%85&color=2563eb) | [#5271](https://github.com/taskforcesh/bullmq/pull/5271) document that `attemptsMade` counts completed attempts too, and how that differs from Bull |
-| [**NetInfo**](https://github.com/react-native-netinfo/react-native-netinfo) ![stars](https://img.shields.io/github/stars/react-native-netinfo/react-native-netinfo?style=flat-square&label=%E2%98%85&color=2563eb) | [#825](https://github.com/react-native-netinfo/react-native-netinfo/pull/825) Android apps no longer require Wi-Fi hardware, so Play doesn't hide them from devices without it |
-| [**Payload**](https://github.com/payloadcms/payload) ![stars](https://img.shields.io/github/stars/payloadcms/payload?style=flat-square&label=%E2%98%85&color=2563eb) | [#19963](https://github.com/payloadcms/payload/pull/19963) a failed `COMMIT` in the Drizzle adapters now rejects instead of reporting success |
-| [**claude-mem**](https://github.com/thedotmack/claude-mem) ![stars](https://img.shields.io/github/stars/thedotmack/claude-mem?style=flat-square&label=%E2%98%85&color=2563eb) | [#6516](https://github.com/thedotmack/claude-mem/pull/6516) a setting that turns off the paid condense call for oversized tool output · [#6518](https://github.com/thedotmack/claude-mem/pull/6518) document what the observer output cap does on each provider · [#6520](https://github.com/thedotmack/claude-mem/pull/6520) keep Claude Code's own error notices out of condensed text and wrap-ups · [#6624](https://github.com/thedotmack/claude-mem/pull/6624) give observer sessions a fixed title so each condense call skips a second ~12k-token title request |
-| [**expo/expo**](https://github.com/expo/expo) ![stars](https://img.shields.io/github/stars/expo/expo?style=flat-square&label=%E2%98%85&color=2563eb) | [#54163](https://github.com/expo/expo/pull/54163) `/_expo/debugger` no longer stops the dev server behind a packager hostname |
-| [**app-store-compliance**](https://github.com/mjmirza/app-store-compliance) ![stars](https://img.shields.io/github/stars/mjmirza/app-store-compliance?style=flat-square&label=%E2%98%85&color=2563eb) | [#2375](https://github.com/mjmirza/app-store-compliance/pull/2375) skip JS and TS test files · [#2376](https://github.com/mjmirza/app-store-compliance/pull/2376) recognise React Native and Expo Sign in with Apple · [#2398](https://github.com/mjmirza/app-store-compliance/pull/2398) name the string that fired, skip CI and e2e text · [#2421](https://github.com/mjmirza/app-store-compliance/pull/2421) ignore hosts quoted in code comments · [#2423](https://github.com/mjmirza/app-store-compliance/pull/2423) catch staging hosts in single-quoted and template-literal JS strings |
-| [**nanocoder**](https://github.com/Nano-Collective/nanocoder) ![stars](https://img.shields.io/github/stars/Nano-Collective/nanocoder?style=flat-square&label=%E2%98%85&color=2563eb) | [#2364](https://github.com/Nano-Collective/nanocoder/pull/2364) placeholder API key only for local providers · [#2367](https://github.com/Nano-Collective/nanocoder/pull/2367) price models by exact id only · [#2442](https://github.com/Nano-Collective/nanocoder/pull/2442) keep session cost totals when a call has no price |
+| [**EAS&nbsp;CLI**](https://github.com/expo/eas-cli)<br /><img src="https://github.com/expo.png?size=40" width="20" height="20" alt="" />&nbsp;![stars](https://img.shields.io/github/stars/expo/eas-cli?style=flat-square&label=%E2%98%85&color=2563eb) | [#4983](https://github.com/expo/eas-cli/pull/4983) no more crash when `CI` is set to anything other than `true`, `false`, `1` or `0` |
+| [**React&nbsp;Native**](https://github.com/react/react-native)<br /><img src="https://github.com/react.png?size=40" width="20" height="20" alt="" />&nbsp;![stars](https://img.shields.io/github/stars/react/react-native?style=flat-square&label=%E2%98%85&color=2563eb) | [#60323](https://github.com/react/react-native/pull/60323) iOS: no more NaN sent to CoreGraphics for an outset `boxShadow` with a negative spread on small views |
+| [**ECC**](https://github.com/affaan-m/ECC)<br /><img src="https://github.com/affaan-m.png?size=40" width="20" height="20" alt="" />&nbsp;![stars](https://img.shields.io/github/stars/affaan-m/ECC?style=flat-square&label=%E2%98%85&color=2563eb) | [#4318](https://github.com/affaan-m/ECC/pull/4318) Codex now launches on Windows from npm and pnpm installs, in the order `cmd.exe` would use, without passing prompts through a shell |
+| [**React&nbsp;Native&nbsp;Firebase**](https://github.com/invertase/react-native-firebase)<br /><img src="https://github.com/invertase.png?size=40" width="20" height="20" alt="" />&nbsp;![stars](https://img.shields.io/github/stars/invertase/react-native-firebase?style=flat-square&label=%E2%98%85&color=2563eb) | [#9524](https://github.com/invertase/react-native-firebase/pull/9524) storage, messaging and app-check types now resolve from their `types/*` paths |
+| [**BullMQ**](https://github.com/taskforcesh/bullmq)<br /><img src="https://github.com/taskforcesh.png?size=40" width="20" height="20" alt="" />&nbsp;![stars](https://img.shields.io/github/stars/taskforcesh/bullmq?style=flat-square&label=%E2%98%85&color=2563eb) | [#5271](https://github.com/taskforcesh/bullmq/pull/5271) document that `attemptsMade` counts completed attempts too, and how that differs from Bull |
+| [**NetInfo**](https://github.com/react-native-netinfo/react-native-netinfo)<br /><img src="https://github.com/react-native-netinfo.png?size=40" width="20" height="20" alt="" />&nbsp;![stars](https://img.shields.io/github/stars/react-native-netinfo/react-native-netinfo?style=flat-square&label=%E2%98%85&color=2563eb) | [#825](https://github.com/react-native-netinfo/react-native-netinfo/pull/825) Android apps no longer require Wi-Fi hardware, so Play doesn't hide them from devices without it |
+| [**Payload**](https://github.com/payloadcms/payload)<br /><img src="https://github.com/payloadcms.png?size=40" width="20" height="20" alt="" />&nbsp;![stars](https://img.shields.io/github/stars/payloadcms/payload?style=flat-square&label=%E2%98%85&color=2563eb) | [#19963](https://github.com/payloadcms/payload/pull/19963) a failed `COMMIT` in the Drizzle adapters now rejects instead of reporting success |
+| [**claude&#8209;mem**](https://github.com/thedotmack/claude-mem)<br /><img src="https://github.com/thedotmack.png?size=40" width="20" height="20" alt="" />&nbsp;![stars](https://img.shields.io/github/stars/thedotmack/claude-mem?style=flat-square&label=%E2%98%85&color=2563eb) | [#6516](https://github.com/thedotmack/claude-mem/pull/6516) a setting that turns off the paid condense call for oversized tool output · [#6518](https://github.com/thedotmack/claude-mem/pull/6518) document what the observer output cap does on each provider · [#6520](https://github.com/thedotmack/claude-mem/pull/6520) keep Claude Code's own error notices out of condensed text and wrap-ups · [#6624](https://github.com/thedotmack/claude-mem/pull/6624) give observer sessions a fixed title so each condense call skips a second ~12k-token title request |
+| [**expo/expo**](https://github.com/expo/expo)<br /><img src="https://github.com/expo.png?size=40" width="20" height="20" alt="" />&nbsp;![stars](https://img.shields.io/github/stars/expo/expo?style=flat-square&label=%E2%98%85&color=2563eb) | [#54163](https://github.com/expo/expo/pull/54163) `/_expo/debugger` no longer stops the dev server behind a packager hostname |
+| [**app&#8209;store&#8209;compliance**](https://github.com/mjmirza/app-store-compliance)<br /><img src="https://github.com/mjmirza.png?size=40" width="20" height="20" alt="" />&nbsp;![stars](https://img.shields.io/github/stars/mjmirza/app-store-compliance?style=flat-square&label=%E2%98%85&color=2563eb) | [#2375](https://github.com/mjmirza/app-store-compliance/pull/2375) skip JS and TS test files · [#2376](https://github.com/mjmirza/app-store-compliance/pull/2376) recognise React Native and Expo Sign in with Apple · [#2398](https://github.com/mjmirza/app-store-compliance/pull/2398) name the string that fired, skip CI and e2e text · [#2421](https://github.com/mjmirza/app-store-compliance/pull/2421) ignore hosts quoted in code comments · [#2423](https://github.com/mjmirza/app-store-compliance/pull/2423) catch staging hosts in single-quoted and template-literal JS strings |
+| [**nanocoder**](https://github.com/Nano-Collective/nanocoder)<br /><img src="https://github.com/Nano-Collective.png?size=40" width="20" height="20" alt="" />&nbsp;![stars](https://img.shields.io/github/stars/Nano-Collective/nanocoder?style=flat-square&label=%E2%98%85&color=2563eb) | [#2364](https://github.com/Nano-Collective/nanocoder/pull/2364) placeholder API key only for local providers · [#2367](https://github.com/Nano-Collective/nanocoder/pull/2367) price models by exact id only · [#2442](https://github.com/Nano-Collective/nanocoder/pull/2442) keep session cost totals when a call has no price |
 
-**In review:** React Native ([#60398](https://github.com/react/react-native/pull/60398), [#60399](https://github.com/react/react-native/pull/60399), [#60432](https://github.com/react/react-native/pull/60432)) · Payload ([#20066](https://github.com/payloadcms/payload/pull/20066), [#20109](https://github.com/payloadcms/payload/pull/20109)) · React Native Firebase ([#9529](https://github.com/invertase/react-native-firebase/pull/9529)) · Detox ([#5006](https://github.com/wix/Detox/pull/5006)) · react-native-maps ([#6066](https://github.com/react-native-maps/react-native-maps/pull/6066)) · react-native-svg ([#3145](https://github.com/software-mansion/react-native-svg/pull/3145)) · react-native-webview ([#4094](https://github.com/react-native-webview/react-native-webview/pull/4094)) · bottom-sheet ([#2801](https://github.com/gorhom/react-native-bottom-sheet/pull/2801)) · claude-code-router ([#2003](https://github.com/musistudio/claude-code-router/pull/2003))
+**In review** &nbsp;[![React Native](https://img.shields.io/badge/React_Native-3_PRs-f59e0b?style=flat-square)](https://github.com/react/react-native/pulls?q=is%3Apr+is%3Aopen+author%3Aharpreetkbadhan) [![Payload](https://img.shields.io/badge/Payload-2_PRs-f59e0b?style=flat-square)](https://github.com/payloadcms/payload/pulls?q=is%3Apr+is%3Aopen+author%3Aharpreetkbadhan) [![React Native Firebase](https://img.shields.io/badge/React_Native_Firebase-%239529_approved-f59e0b?style=flat-square)](https://github.com/invertase/react-native-firebase/pull/9529) [![Detox](https://img.shields.io/badge/Detox-%235006-f59e0b?style=flat-square)](https://github.com/wix/Detox/pull/5006) [![react-native-maps](https://img.shields.io/badge/react--native--maps-%236066-f59e0b?style=flat-square)](https://github.com/react-native-maps/react-native-maps/pull/6066) [![react-native-svg](https://img.shields.io/badge/react--native--svg-%233145-f59e0b?style=flat-square)](https://github.com/software-mansion/react-native-svg/pull/3145) [![react-native-webview](https://img.shields.io/badge/react--native--webview-%234094-f59e0b?style=flat-square)](https://github.com/react-native-webview/react-native-webview/pull/4094) [![bottom-sheet](https://img.shields.io/badge/bottom--sheet-%232801-f59e0b?style=flat-square)](https://github.com/gorhom/react-native-bottom-sheet/pull/2801) [![claude-code-router](https://img.shields.io/badge/claude--code--router-%232003-f59e0b?style=flat-square)](https://github.com/musistudio/claude-code-router/pull/2003)
 
 <div align="center">
 
@@ -52,14 +52,84 @@ Fixes I got merged in projects I don't own: 20 across 11 projects, including Rea
 
 ## Open source
 
-- **[release-lint](https://github.com/harpreetkbadhan/release-lint)**: lints a built iOS or Android app (.ipa, .aab, .apk) for release mistakes before you upload: leaked secrets, staging servers and deep links, the wrong EAS Update channel, debug builds and source maps. CLI, GitHub Action and agent skill, zero dependencies, [22 pull requests merged from 7 outside contributors](https://github.com/harpreetkbadhan/release-lint/pulls?q=is%3Apr+is%3Amerged+-author%3Aharpreetkbadhan) &nbsp;![npm](https://img.shields.io/npm/v/app-release-lint?style=flat-square&color=cb3837&logo=npm&logoColor=white) ![downloads](https://img.shields.io/npm/dw/app-release-lint?style=flat-square&color=cb3837) ![monthly downloads](https://img.shields.io/npm/dm/app-release-lint?style=flat-square&color=cb3837) [![Marketplace](https://img.shields.io/badge/Marketplace-release--lint-2088FF?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/marketplace/actions/release-lint) ![stars](https://img.shields.io/github/stars/harpreetkbadhan/release-lint?style=flat-square&color=2563eb&logo=github)
-- **[react-let-it-snow](https://github.com/harpreetkbadhan/react-let-it-snow)**: Christmas snow for React and Next.js that piles up on your UI, dodges the cursor, blows in the wind and melts &nbsp;![npm](https://img.shields.io/npm/v/react-let-it-snow?style=flat-square&color=cb3837&logo=npm&logoColor=white) ![downloads](https://img.shields.io/npm/dm/react-let-it-snow?style=flat-square&color=2563eb&label=downloads)
-- **[refresh-token-rotation](https://github.com/harpreetkbadhan/refresh-token-rotation)**: refresh-token rotation with reuse detection (RFC 9700) for Node.js, plus a fetch client that refreshes once for many parallel 401s &nbsp;![npm](https://img.shields.io/npm/v/refresh-token-rotation?style=flat-square&color=cb3837&logo=npm&logoColor=white) ![downloads](https://img.shields.io/npm/dm/refresh-token-rotation?style=flat-square&color=2563eb&label=downloads)
-- **[revenuecat-webhooks](https://github.com/harpreetkbadhan/revenuecat-webhooks)**: typed, verified RevenueCat webhooks for Node.js with a NestJS guard; handles duplicates, out-of-order events and grace periods &nbsp;![npm](https://img.shields.io/npm/v/revenuecat-webhooks?style=flat-square&color=cb3837&logo=npm&logoColor=white) ![downloads](https://img.shields.io/npm/dm/revenuecat-webhooks?style=flat-square&color=2563eb&label=downloads)
-- **[exercise-moose](https://github.com/harpreetkbadhan/exercise-moose)**: native macOS menu-bar app for desk exercises while Claude Code works &nbsp;![stars](https://img.shields.io/github/stars/harpreetkbadhan/exercise-moose?style=flat-square&color=2563eb&logo=github) ![MIT](https://img.shields.io/github/license/harpreetkbadhan/exercise-moose?style=flat-square&color=2563eb)
-- **[harpreet-calender](https://www.npmjs.com/package/harpreet-calender)**: React DatePicker with single and range selection, TypeScript types, zero runtime dependencies &nbsp;![npm](https://img.shields.io/npm/v/harpreet-calender?style=flat-square&color=cb3837&logo=npm&logoColor=white) ![downloads](https://img.shields.io/npm/dm/harpreet-calender?style=flat-square&color=2563eb&label=downloads)
-- **[wpforms-node-webhook](https://github.com/harpreetkbadhan/wpforms-node-webhook)**: Node.js + Express webhook receiver that stores WPForms submissions in MongoDB behind a REST API
-- **[PremiereNight](https://github.com/harpreetkbadhan/PremiereNight)**: movie discovery app on the TMDb API with React Navigation, Zustand and an AsyncStorage watchlist
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### [release-lint](https://github.com/harpreetkbadhan/release-lint)
+
+Lints a built iOS or Android app (.ipa, .aab, .apk) for release mistakes before you upload: leaked secrets, staging servers and deep links, the wrong EAS Update channel, debug builds and source maps. CLI, GitHub Action and agent skill, zero dependencies, [22 pull requests merged from 7 outside contributors](https://github.com/harpreetkbadhan/release-lint/pulls?q=is%3Apr+is%3Amerged+-author%3Aharpreetkbadhan).
+
+![npm](https://img.shields.io/npm/v/app-release-lint?style=flat-square&color=cb3837&logo=npm&logoColor=white) ![downloads](https://img.shields.io/npm/dw/app-release-lint?style=flat-square&color=2563eb) ![monthly downloads](https://img.shields.io/npm/dm/app-release-lint?style=flat-square&color=2563eb) [![Marketplace](https://img.shields.io/badge/Marketplace-release--lint-2088FF?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/marketplace/actions/release-lint) ![stars](https://img.shields.io/github/stars/harpreetkbadhan/release-lint?style=flat-square&color=2563eb&logo=github)
+
+</td>
+<td width="50%" valign="top">
+
+### [react-let-it-snow](https://github.com/harpreetkbadhan/react-let-it-snow)
+
+Christmas snow for React and Next.js that piles up on your UI, dodges the cursor, blows in the wind and melts.
+
+![npm](https://img.shields.io/npm/v/react-let-it-snow?style=flat-square&color=cb3837&logo=npm&logoColor=white) ![downloads](https://img.shields.io/npm/dm/react-let-it-snow?style=flat-square&color=2563eb&label=downloads)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [refresh-token-rotation](https://github.com/harpreetkbadhan/refresh-token-rotation)
+
+Refresh-token rotation with reuse detection (RFC 9700) for Node.js, plus a fetch client that refreshes once for many parallel 401s.
+
+![npm](https://img.shields.io/npm/v/refresh-token-rotation?style=flat-square&color=cb3837&logo=npm&logoColor=white) ![downloads](https://img.shields.io/npm/dm/refresh-token-rotation?style=flat-square&color=2563eb&label=downloads)
+
+</td>
+<td width="50%" valign="top">
+
+### [revenuecat-webhooks](https://github.com/harpreetkbadhan/revenuecat-webhooks)
+
+Typed, verified RevenueCat webhooks for Node.js with a NestJS guard; handles duplicates, out-of-order events and grace periods.
+
+![npm](https://img.shields.io/npm/v/revenuecat-webhooks?style=flat-square&color=cb3837&logo=npm&logoColor=white) ![downloads](https://img.shields.io/npm/dm/revenuecat-webhooks?style=flat-square&color=2563eb&label=downloads)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [exercise-moose](https://github.com/harpreetkbadhan/exercise-moose)
+
+Native macOS menu-bar app for desk exercises while Claude Code works.
+
+![stars](https://img.shields.io/github/stars/harpreetkbadhan/exercise-moose?style=flat-square&color=2563eb&logo=github) ![MIT](https://img.shields.io/github/license/harpreetkbadhan/exercise-moose?style=flat-square&color=2563eb)
+
+</td>
+<td width="50%" valign="top">
+
+### [harpreet-calender](https://www.npmjs.com/package/harpreet-calender)
+
+React DatePicker with single and range selection, TypeScript types, zero runtime dependencies.
+
+![npm](https://img.shields.io/npm/v/harpreet-calender?style=flat-square&color=cb3837&logo=npm&logoColor=white) ![downloads](https://img.shields.io/npm/dm/harpreet-calender?style=flat-square&color=2563eb&label=downloads)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [wpforms-node-webhook](https://github.com/harpreetkbadhan/wpforms-node-webhook)
+
+Node.js + Express webhook receiver that stores WPForms submissions in MongoDB behind a REST API.
+
+</td>
+<td width="50%" valign="top">
+
+### [PremiereNight](https://github.com/harpreetkbadhan/PremiereNight)
+
+Movie discovery app on the TMDb API with React Navigation, Zustand and an AsyncStorage watchlist.
+
+</td>
+</tr>
+</table>
 
 ## What I've built
 
