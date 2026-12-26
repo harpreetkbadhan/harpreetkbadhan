@@ -28,6 +28,7 @@ class Cards(unittest.TestCase):
     def test_expected_cards(self):
         expected = {"hero", "log", "stack", "stats", "streak", "merged", "projects", "budgetsum", "clients", "agents", "push", "review"}
         expected |= {f"upstream-{project.key}" for project in config.UPSTREAM}
+        expected |= {f"more-{item.key}" for item in config.MORE}
         expected |= {f"link-{link.key}" for link in config.LINKS} | {f"project-{p.repo}" for p in config.PROJECTS}
         self.assertEqual(set(self.cards), expected)
 
@@ -93,6 +94,11 @@ class Cards(unittest.TestCase):
                     self.assertIn(about.replace("`", "").split()[-1], words)
         self.assertIn("127k", self.cards["upstream-react-native"])
 
+    def test_project_descriptions_are_never_cut(self):
+        for project in config.PROJECTS:
+            with self.subTest(project.repo):
+                self.assertNotIn("…", self.cards[f"project-{project.repo}"])
+
     def test_project_names_keep_clear_of_the_fixes(self):
         for project in config.UPSTREAM:
             nodes = list(ET.fromstring(self.cards[f"upstream-{project.key}"]).iter(f"{SVG}text"))
@@ -108,6 +114,13 @@ class Cards(unittest.TestCase):
         self.assertIn("#5999", card)
         self.assertIn("handle odd &lt;names&gt;", card)
 
+    def test_more_cards_show_the_live_contributor_count(self):
+        self.assertIn("22 PRs from 7 people", self.cards["more-contributors"])
+
+    def test_a_package_without_a_repository_still_names_its_language(self):
+        self.assertIn(">TypeScript<", self.cards["project-harpreet-calender"])
+        self.assertNotIn(">Code<", self.cards["project-harpreet-calender"])
+
     def test_review_card_groups_open_pull_requests(self):
         words = ["".join(node.itertext()) for node in ET.fromstring(self.cards["review"]).iter(f"{SVG}text")]
         self.assertIn("3 open pull requests", words)
@@ -121,7 +134,7 @@ class Cards(unittest.TestCase):
 class QuietYear(unittest.TestCase):
     def test_renders_with_no_activity(self):
         weeks = [[{**d, "count": 0, "level": 0} for d in week] for week in make_weeks()]
-        snapshot = make_snapshot(contributions={"total": 0, "weeks": weeks}, merged=[], languages={}, repos={}, downloads={}, upstream_stars={}, open=[],
+        snapshot = make_snapshot(contributions={"total": 0, "weeks": weeks}, merged=[], languages={}, repos={}, downloads={}, upstream_stars={}, open=[], community={"prs": 0, "people": 0},
                                  counts=dict.fromkeys(("commits", "prs", "issues", "upstream", "repos", "stars"), 0))
         for name, svg in render_all(snapshot).items():
             with self.subTest(name):
@@ -135,8 +148,15 @@ class Readme(unittest.TestCase):
         self.assertTrue(used)
         self.assertEqual(used - set(render_all(make_snapshot())), set())
 
-    def test_merged_section_matches_the_config(self):
-        self.assertIn(readme.merged_section(), README.read_text(encoding="utf-8"))
+    def test_generated_sections_match_the_config(self):
+        for name, section in readme.sections().items():
+            with self.subTest(name):
+                self.assertIn(section, README.read_text(encoding="utf-8"))
+
+    def test_project_cards_link_to_the_right_place(self):
+        section = readme.projects_section()
+        self.assertIn('<a href="https://github.com/harpreetkbadhan/release-lint">', section)
+        self.assertIn('<a href="https://www.npmjs.com/package/harpreet-calender">', section)
 
     def test_no_badges_in_another_style(self):
         self.assertNotIn("img.shields.io", README.read_text(encoding="utf-8"))

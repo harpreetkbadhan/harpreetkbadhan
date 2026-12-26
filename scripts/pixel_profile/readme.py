@@ -1,4 +1,4 @@
-"""Writes the "merged in" part of README.md from config.py: PYTHONPATH=scripts python3 -m pixel_profile.readme"""
+"""Writes the merged and projects parts of README.md from config.py: PYTHONPATH=scripts python3 -m pixel_profile.readme"""
 import re
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -6,7 +6,6 @@ from xml.sax.saxutils import escape
 from . import config
 
 README = Path(__file__).resolve().parents[2] / "README.md"
-START, END = "<!-- merged:start (python3 -m pixel_profile.readme) -->", "<!-- merged:end -->"
 CARDS = f"https://raw.githubusercontent.com/{config.USER}/{config.USER}/cards"
 OPEN_PRS = f"https://github.com/search?q=is%3Apr+is%3Aopen+author%3A{config.USER}+-user%3A{config.USER}&type=pullrequests"
 
@@ -15,9 +14,13 @@ def pull_url(repo, number):
     return f"https://github.com/{repo}/pull/{number}"
 
 
-def card_link(url, name, alt):
+def marked(name, lines):
+    return "\n".join([f"<!-- {name}:start (python3 -m pixel_profile.readme) -->", *lines, f"<!-- {name}:end -->"])
+
+
+def card_link(url, name, alt, width="100%"):
     safe = escape(alt.replace("`", ""), {'"': "&quot;"})
-    return f'<a href="{escape(url)}"><img src="{CARDS}/{name}.svg" width="100%" alt="{safe}" /></a>'
+    return f'<a href="{escape(url)}"><img src="{CARDS}/{name}.svg" width="{width}" alt="{safe}" /></a>'
 
 
 def project_link(project):
@@ -32,15 +35,28 @@ def merged_section():
              for p in config.UPSTREAM]
     items = [f"- [**{p.name}**](https://github.com/{p.repo}): "
              + " · ".join(f"[#{number}]({pull_url(p.repo, number)}) {about}" for number, about in p.fixes) for p in config.UPSTREAM]
-    return "\n".join([START, *cards, card_link(OPEN_PRS, "review", "In review: my open pull requests in other projects"), "",
-                      "<details><summary>Every merged pull request, with links</summary>", "", *items, "", "</details>", END])
+    return marked("merged", [*cards, card_link(OPEN_PRS, "review", "In review: my open pull requests in other projects"), "",
+                      "<details><summary>Every merged pull request, with links</summary>", "", *items, "", "</details>"])
+
+
+def projects_section():
+    cards = [card_link(p.url or f"https://github.com/{config.USER}/{p.repo}", f"project-{p.repo}", f"{p.repo}: {p.about}", "49%")
+             for p in config.PROJECTS]
+    more = [card_link(item.url, f"more-{item.key}", f"{item.project}: {item.alt or item.label}", "32%") for item in config.MORE]
+    return marked("projects", ['<div align="center">', "", *cards, "", *more, "", "</div>"])
+
+
+def sections():
+    return {"merged": merged_section(), "projects": projects_section()}
 
 
 def main():
     current = README.read_text(encoding="utf-8")
-    updated, found = re.subn(f"{re.escape(START)}.*?{re.escape(END)}", lambda _: merged_section(), current, flags=re.S)
-    if found != 1:
-        raise SystemExit("error: the merged:start and merged:end marks are missing from README.md")
+    updated = current
+    for name, section in sections().items():
+        updated, found = re.subn(f"<!-- {name}:start .*?<!-- {name}:end -->", lambda _, new=section: new, updated, flags=re.S)
+        if found != 1:
+            raise SystemExit(f"error: the {name}:start and {name}:end marks are missing from README.md")
     README.write_text(updated, encoding="utf-8")
     print("README.md updated" if updated != current else "README.md was already up to date")
 
