@@ -38,7 +38,7 @@ def project_card(project, snapshot):
             y += STEP
         y += 6
     stars = snapshot["upstream_stars"].get(project.repo)
-    left, x = text(PAD, 38, project.name, 16, HOT, True), PAD
+    left, x = text(PAD, 38, project.name, 15, HOT, True), PAD
     if stars:
         count = metrics.compact(stars)
         left += f'<path d="{STAR}" transform="translate({PAD} 50.5)" fill="{HOT}"/>' + text(PAD + 17, 61, count, 13, TEXT, True)

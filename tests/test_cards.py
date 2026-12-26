@@ -93,6 +93,14 @@ class Cards(unittest.TestCase):
                     self.assertIn(about.replace("`", "").split()[-1], words)
         self.assertIn("127k", self.cards["upstream-react-native"])
 
+    def test_project_names_keep_clear_of_the_fixes(self):
+        for project in config.UPSTREAM:
+            nodes = list(ET.fromstring(self.cards[f"upstream-{project.key}"]).iter(f"{SVG}text"))
+            name = next(node for node in nodes if node.text == project.name)
+            number = next(node for node in nodes if (node.text or "").startswith("#"))
+            with self.subTest(project.name):
+                self.assertLessEqual(text_box(name)[1] + 28, text_box(number)[0])
+
     def test_a_newly_merged_pull_request_joins_its_project_card(self):
         new = {"repo": "expo/eas-cli", "number": 5999, "date": "2026-12-27", "sha": "fffffff", "title": "fix(cli): handle `odd` <names>"}
         snapshot = make_snapshot(merged=[new, *make_snapshot()["merged"]])
