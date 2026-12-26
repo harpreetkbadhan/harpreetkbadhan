@@ -10,7 +10,7 @@ import urllib.request
 API = "https://api.github.com"
 LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
 QUERY = """
-query($login: String!, $merged: String!, $open: String!, $prs: String!, $issues: String!) {
+query($login: String!, $merged: String!, $open: String!, $community: String!, $prs: String!, $issues: String!) {
   user(login: $login) {
     contributionsCollection { contributionCalendar { totalContributions
       weeks { contributionDays { date contributionCount contributionLevel } } } }
@@ -22,6 +22,8 @@ query($login: String!, $merged: String!, $open: String!, $prs: String!, $issues:
     nodes { ... on PullRequest { number title mergedAt mergeCommit { oid } repository { nameWithOwner } } } }
   open: search(query: $open, type: ISSUE, first: 100) {
     nodes { ... on PullRequest { number repository { nameWithOwner } } } }
+  community: search(query: $community, type: ISSUE, first: 100) { issueCount
+    nodes { ... on PullRequest { author { login __typename } } } }
   prs: search(query: $prs, type: ISSUE, first: 1) { issueCount }
   issues: search(query: $issues, type: ISSUE, first: 1) { issueCount }
 UPSTREAM
@@ -63,6 +65,13 @@ def npm_downloads(packages):
     return result
 
 
+def community(result):
+    """Merged pull requests by other people, without bots."""
+    authors = [pr["author"] for pr in result["nodes"] if pr and pr.get("author")]
+    bots = [author for author in authors if author["__typename"] == "Bot"]
+    return {"prs": result["issueCount"] - len(bots), "people": len({a["login"] for a in authors if a not in bots})}
+
+
 def to_snapshot(data, commits, downloads, user):
     if not data.get("user"):
         raise DataError(f"GitHub returned no user {user}")
@@ -85,6 +94,7 @@ def to_snapshot(data, commits, downloads, user):
         "repos": {repo["name"]: {"stars": repo["stargazerCount"], "language": (repo["primaryLanguage"] or {}).get("name", "")}
                   for repo in repos["nodes"]},
         "downloads": downloads,
+        "community": community(data["community"]),
         "open": [{"repo": pr["repository"]["nameWithOwner"], "number": pr["number"]} for pr in data["open"]["nodes"] if pr],
         "upstream_stars": {value["nameWithOwner"]: value["stargazerCount"]
                            for key, value in data.items() if re.fullmatch(r"up\d+", key) and value},
@@ -101,12 +111,13 @@ def validate(snapshot):
     return snapshot
 
 
-def fetch(user, packages, upstream_repos):
+def fetch(user, packages, upstream_repos, community_repo):
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         raise DataError("set GITHUB_TOKEN")
     elsewhere = f"is:public author:{user} -user:{user}"
     variables = {"login": user, "merged": f"is:pr is:merged {elsewhere}", "open": f"is:pr is:open {elsewhere}",
+                 "community": f"is:pr is:merged is:public repo:{community_repo} -author:{user}",
                  "prs": f"is:pr is:public author:{user}",
                  "issues": f"is:issue is:public author:{user}"}
     reply = request_json(f"{API}/graphql", token, {"query": build_query(upstream_repos), "variables": variables})

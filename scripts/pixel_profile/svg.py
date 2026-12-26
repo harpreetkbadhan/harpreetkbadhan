@@ -31,6 +31,8 @@ ICONS = {
     "linkedin": '<rect x="5" y="5" width="22" height="22" rx="4"/><path d="M11 14v8M11 10v.5M16 22v-8M16 17a3 3 0 0 1 6 0v5"/>',
     "mail": '<rect x="4" y="7" width="24" height="18" rx="3"/><path d="M5 9l11 8 11-8"/>',
     "receipt": '<path d="M7 3h18v26l-3-2-3 2-3-2-3 2-3-2-3 2z"/><path d="M11 10h10M11 15h10M11 20h6"/>',
+    "play": '<circle cx="16" cy="16" r="12"/><path d="M13 11l8 5-8 5z"/>',
+    "people": '<circle cx="12" cy="11" r="5"/><path d="M3 27c0-6 4-9 9-9s9 3 9 9M21 6.5a5 5 0 0 1 0 9M24 19c3 1 5 4 5 8"/>',
     "repo": '<path d="M7 25V6a3 3 0 0 1 3-3h15v20H10a3 3 0 0 0-3 3 3 3 0 0 0 3 3h2M18 29h7v-6"/><path d="M12 25v6l2.5-2 2.5 2v-6"/>',
 }
 STAR = "M6 0l1.8 3.9 4.2.5-3.1 2.9.8 4.2L6 9.4l-3.7 2.1.8-4.2L0 4.4l4.2-.5z"

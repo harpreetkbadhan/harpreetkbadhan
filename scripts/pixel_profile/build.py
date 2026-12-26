@@ -37,7 +37,8 @@ def main():
     args = parser.parse_args()
     try:
         snapshot = json.loads(args.snapshot.read_text(encoding="utf-8")) if args.snapshot else \
-            github_data.fetch(config.USER, [p.npm for p in config.PROJECTS if p.npm], [p.repo for p in config.UPSTREAM])
+            github_data.fetch(config.USER, [p.npm for p in config.PROJECTS if p.npm], [p.repo for p in config.UPSTREAM],
+                              config.COMMUNITY_REPO)
     except (github_data.DataError, urllib.error.URLError, TimeoutError) as error:
         sys.exit(f"error: {error}. Nothing was written.")
     if args.save:

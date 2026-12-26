@@ -19,6 +19,8 @@ def response():
         "merged": {"issueCount": 2, "nodes": [{**pr, "mergedAt": "2026-12-01T00:00:00Z", "number": 2}, pr]},
         "open": {"nodes": [{"number": 7, "repository": {"nameWithOwner": "c/d"}}, {}]},
         "up0": {"nameWithOwner": "a/b", "stargazerCount": 12}, "up1": None,
+        "community": {"issueCount": 4, "nodes": [{"author": {"login": n, "__typename": kind}} for n, kind in
+                                                  (("ann", "User"), ("ann", "User"), ("bo", "User"), ("dependabot", "Bot"))]},
         "prs": {"issueCount": 87}, "issues": {"issueCount": 44},
     }
 
@@ -33,6 +35,9 @@ class Snapshot(unittest.TestCase):
 
     def test_the_profile_repo_does_not_count_as_a_language(self):
         self.assertEqual(gd.to_snapshot(response(), 1, {}, "me")["languages"], {"TypeScript": 10})
+
+    def test_community_counts_people_not_bots(self):
+        self.assertEqual(gd.to_snapshot(response(), 1, {}, "me")["community"], {"prs": 3, "people": 2})
 
     def test_open_pull_requests_and_upstream_stars(self):
         snap = gd.to_snapshot(response(), 1, {}, "me")

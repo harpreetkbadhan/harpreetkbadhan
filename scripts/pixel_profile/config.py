@@ -1,4 +1,7 @@
-"""Everything on the profile that is written by hand. Live numbers come from github_data.py."""
+"""Everything on the profile that is written by hand. Live numbers come from github_data.py.
+
+After changing projects or merged work run: PYTHONPATH=scripts python3 -m pixel_profile.readme
+"""
 from typing import NamedTuple
 
 USER = "harpreetkbadhan"
@@ -39,7 +42,6 @@ class Upstream(NamedTuple):
         return self.repo.split("/")[1]
 
 
-# After a change here run: PYTHONPATH=scripts python3 -m pixel_profile.readme
 UPSTREAM = [
     Upstream("expo/eas-cli", "EAS CLI", [
         (4983, "no more crash when `CI` is set to anything other than `true`, `false`, `1` or `0`"),
@@ -101,11 +103,13 @@ class Project(NamedTuple):
     about: str
     tags: list
     npm: str = ""
+    url: str = ""  # only when it is not one of my GitHub repositories
+    language: str = ""
 
 
 PROJECTS = [
-    Project("release-lint", "Lints a built iOS or Android app for release mistakes before you upload it.",
-            ["cli", "github-action"], "app-release-lint"),
+    Project("release-lint", "Finds release mistakes in a built iOS or Android app. CLI, GitHub Action, agent skill.",
+            ["ios", "android"], "app-release-lint"),
     Project("react-let-it-snow", "Christmas snow for React and Next.js that piles up on your UI and melts.",
             ["react", "canvas"], "react-let-it-snow"),
     Project("revenuecat-webhooks", "Typed, verified RevenueCat webhooks for Node.js, with a NestJS guard.",
@@ -116,6 +120,29 @@ PROJECTS = [
             ["appkit", "swiftui", "macos"]),
     Project("PremiereNight", "Movie discovery app on the TMDb API with an offline watchlist.",
             ["react-native", "zustand"]),
+    Project("harpreet-calender", "React date picker with single and range selection and TypeScript types.",
+            ["react"], "harpreet-calender", "https://www.npmjs.com/package/harpreet-calender", "TypeScript"),
+    Project("wpforms-node-webhook", "Receives WPForms submissions and stores them in MongoDB behind a REST API.",
+            ["express", "mongodb"]),
+]
+
+
+class More(NamedTuple):
+    key: str
+    project: str
+    label: str  # {prs} and {people} are filled with live numbers
+    icon: str
+    url: str
+    alt: str = ""  # for labels with live numbers, which would go stale in the README
+
+
+# Merged pull requests from other people in this repository are counted for the contributors card.
+COMMUNITY_REPO = f"{USER}/release-lint"
+MORE = [
+    More("action", "release-lint", "GitHub Action", "play", "https://github.com/marketplace/actions/release-lint"),
+    More("contributors", "release-lint", "{prs} PRs from {people} people", "people",
+         f"https://github.com/{COMMUNITY_REPO}/pulls?q=is%3Apr+is%3Amerged+-author%3A{USER}", "merged pull requests from other people"),
+    More("moose", "exercise-moose", "Website", "globe", "https://harpreetkbadhan.github.io/exercise-moose/"),
 ]
 
 BUDGETSUM_PITCH = "Never miss a bill again. An app I build and run alone."

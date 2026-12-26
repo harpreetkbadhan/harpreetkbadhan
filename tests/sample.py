@@ -31,6 +31,7 @@ def make_snapshot(**overrides):
             "exercise-moose": {"stars": 1, "language": "Swift"},
         },
         "downloads": {"app-release-lint": 2188},
+        "community": {"prs": 22, "people": 7},
         "upstream_stars": {"expo/eas-cli": 1412, "react/react-native": 127246},
         "open": [{"repo": "react/react-native", "number": 60432}, {"repo": "react/react-native", "number": 60399},
                  {"repo": "wix/Detox", "number": 5006}],
