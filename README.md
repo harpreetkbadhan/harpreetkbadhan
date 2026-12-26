@@ -51,18 +51,24 @@ I build mobile and web products in **TypeScript end to end**: React Native on th
 
 <h3><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/projects.svg" width="100%" alt="Open source projects" /></h3>
 
+<!-- projects:start (python3 -m pixel_profile.readme) -->
 <div align="center">
 
-<a href="https://github.com/harpreetkbadhan/release-lint"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/project-release-lint.svg" width="49%" alt="release-lint: lints a built iOS or Android app for release mistakes" /></a>
-<a href="https://github.com/harpreetkbadhan/react-let-it-snow"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/project-react-let-it-snow.svg" width="49%" alt="react-let-it-snow: Christmas snow for React and Next.js" /></a>
-<a href="https://github.com/harpreetkbadhan/revenuecat-webhooks"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/project-revenuecat-webhooks.svg" width="49%" alt="revenuecat-webhooks: typed, verified RevenueCat webhooks for Node.js" /></a>
-<a href="https://github.com/harpreetkbadhan/refresh-token-rotation"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/project-refresh-token-rotation.svg" width="49%" alt="refresh-token-rotation: refresh-token rotation with reuse detection for Node.js" /></a>
-<a href="https://github.com/harpreetkbadhan/exercise-moose"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/project-exercise-moose.svg" width="49%" alt="exercise-moose: native macOS menu-bar app for desk exercises" /></a>
-<a href="https://github.com/harpreetkbadhan/PremiereNight"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/project-PremiereNight.svg" width="49%" alt="PremiereNight: movie discovery app in React Native" /></a>
+<a href="https://github.com/harpreetkbadhan/release-lint"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/project-release-lint.svg" width="49%" alt="release-lint: Finds release mistakes in a built iOS or Android app. CLI, GitHub Action, agent skill." /></a>
+<a href="https://github.com/harpreetkbadhan/react-let-it-snow"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/project-react-let-it-snow.svg" width="49%" alt="react-let-it-snow: Christmas snow for React and Next.js that piles up on your UI and melts." /></a>
+<a href="https://github.com/harpreetkbadhan/revenuecat-webhooks"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/project-revenuecat-webhooks.svg" width="49%" alt="revenuecat-webhooks: Typed, verified RevenueCat webhooks for Node.js, with a NestJS guard." /></a>
+<a href="https://github.com/harpreetkbadhan/refresh-token-rotation"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/project-refresh-token-rotation.svg" width="49%" alt="refresh-token-rotation: Refresh-token rotation with reuse detection (RFC 9700) for Node.js." /></a>
+<a href="https://github.com/harpreetkbadhan/exercise-moose"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/project-exercise-moose.svg" width="49%" alt="exercise-moose: Native macOS menu-bar app for desk exercises while Claude Code works." /></a>
+<a href="https://github.com/harpreetkbadhan/PremiereNight"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/project-PremiereNight.svg" width="49%" alt="PremiereNight: Movie discovery app on the TMDb API with an offline watchlist." /></a>
+<a href="https://www.npmjs.com/package/harpreet-calender"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/project-harpreet-calender.svg" width="49%" alt="harpreet-calender: React date picker with single and range selection and TypeScript types." /></a>
+<a href="https://github.com/harpreetkbadhan/wpforms-node-webhook"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/project-wpforms-node-webhook.svg" width="49%" alt="wpforms-node-webhook: Receives WPForms submissions and stores them in MongoDB behind a REST API." /></a>
+
+<a href="https://github.com/marketplace/actions/release-lint"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/more-action.svg" width="32%" alt="release-lint: GitHub Action" /></a>
+<a href="https://github.com/harpreetkbadhan/release-lint/pulls?q=is%3Apr+is%3Amerged+-author%3Aharpreetkbadhan"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/more-contributors.svg" width="32%" alt="release-lint: merged pull requests from other people" /></a>
+<a href="https://harpreetkbadhan.github.io/exercise-moose/"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/more-moose.svg" width="32%" alt="exercise-moose: Website" /></a>
 
 </div>
-
-**release-lint** is a CLI, a [GitHub Action](https://github.com/marketplace/actions/release-lint) and an agent skill, with [22 pull requests merged from 7 outside contributors](https://github.com/harpreetkbadhan/release-lint/pulls?q=is%3Apr+is%3Amerged+-author%3Aharpreetkbadhan). **Exercise Moose** has a [website](https://harpreetkbadhan.github.io/exercise-moose/). Also: [harpreet-calender](https://www.npmjs.com/package/harpreet-calender), a React date picker with zero dependencies, and [wpforms-node-webhook](https://github.com/harpreetkbadhan/wpforms-node-webhook), a WPForms to MongoDB receiver.
+<!-- projects:end -->
 
 <img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/stats.svg" width="100%" alt="Public GitHub work: commits, pull requests, issues, pull requests merged upstream and repositories, with the languages of my public repositories" />
 
