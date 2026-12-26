@@ -41,6 +41,7 @@ def main():
         sys.exit(f"error: {error}. Nothing was written.")
     if args.save:
         args.save.write_text(json.dumps(snapshot, indent=1), encoding="utf-8")
+    print(f"contributions {snapshot['contributions']['total']}, {snapshot['counts']}")
     write(render_all(snapshot), args.out)
 
 

@@ -3,10 +3,10 @@
 
 <img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/hero.svg" width="100%" alt="Harpreet Kumar, senior React Native and full-stack developer in Berlin. 8 apps on the App Store and Google Play, 30k+ monthly active users. Founder of budgetSum." />
 
-<a href="https://harpreet-kumar.vercel.app"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/link-portfolio.svg" width="24%" alt="Portfolio: harpreet-kumar.vercel.app" /></a>
-<a href="https://linkedin.com/in/harpreet-kumar-dev"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/link-linkedin.svg" width="24%" alt="LinkedIn: harpreet-kumar-dev" /></a>
-<a href="mailto:harpreetkbadhan@gmail.com"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/link-email.svg" width="24%" alt="Email: harpreetkbadhan@gmail.com" /></a>
-<a href="https://budgetsum.app"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/link-budgetsum.svg" width="24%" alt="budgetsum.app" /></a>
+<a href="https://harpreet-kumar.vercel.app"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/link-portfolio.svg" width="23%" alt="Portfolio: harpreet-kumar.vercel.app" /></a>
+<a href="https://linkedin.com/in/harpreet-kumar-dev"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/link-linkedin.svg" width="23%" alt="LinkedIn: harpreet-kumar-dev" /></a>
+<a href="mailto:harpreetkbadhan@gmail.com"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/link-email.svg" width="23%" alt="Email: harpreetkbadhan@gmail.com" /></a>
+<a href="https://budgetsum.app"><img src="https://raw.githubusercontent.com/harpreetkbadhan/harpreetkbadhan/cards/link-budgetsum.svg" width="23%" alt="budgetsum.app" /></a>
 
 </div>
 
