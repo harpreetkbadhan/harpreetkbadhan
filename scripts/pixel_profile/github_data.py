@@ -1,6 +1,7 @@
 """Reads the live numbers. Only public data is requested, so the result is the same for every token."""
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -9,7 +10,7 @@ import urllib.request
 API = "https://api.github.com"
 LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
 QUERY = """
-query($login: String!, $merged: String!, $prs: String!, $issues: String!) {
+query($login: String!, $merged: String!, $open: String!, $prs: String!, $issues: String!) {
   user(login: $login) {
     contributionsCollection { contributionCalendar { totalContributions
       weeks { contributionDays { date contributionCount contributionLevel } } } }
@@ -19,9 +20,22 @@ query($login: String!, $merged: String!, $prs: String!, $issues: String!) {
   }
   merged: search(query: $merged, type: ISSUE, first: 100) { issueCount
     nodes { ... on PullRequest { number title mergedAt mergeCommit { oid } repository { nameWithOwner } } } }
+  open: search(query: $open, type: ISSUE, first: 100) {
+    nodes { ... on PullRequest { number repository { nameWithOwner } } } }
   prs: search(query: $prs, type: ISSUE, first: 1) { issueCount }
   issues: search(query: $issues, type: ISSUE, first: 1) { issueCount }
+UPSTREAM
 }"""
+
+
+def build_query(repos):
+    """Adds one star count per upstream project."""
+    bad = [repo for repo in repos if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo)]
+    if bad:
+        raise ValueError(f"not a repository name: {bad}")
+    parts = [f'  up{i}: repository(owner: "{repo.split("/")[0]}", name: "{repo.split("/")[1]}") {{ nameWithOwner stargazerCount }}'
+             for i, repo in enumerate(repos)]
+    return QUERY.replace("UPSTREAM", "\n".join(parts))
 
 
 class DataError(RuntimeError):
@@ -71,6 +85,9 @@ def to_snapshot(data, commits, downloads, user):
         "repos": {repo["name"]: {"stars": repo["stargazerCount"], "language": (repo["primaryLanguage"] or {}).get("name", "")}
                   for repo in repos["nodes"]},
         "downloads": downloads,
+        "open": [{"repo": pr["repository"]["nameWithOwner"], "number": pr["number"]} for pr in data["open"]["nodes"] if pr],
+        "upstream_stars": {value["nameWithOwner"]: value["stargazerCount"]
+                           for key, value in data.items() if re.fullmatch(r"up\d+", key) and value},
     }
 
 
@@ -84,14 +101,15 @@ def validate(snapshot):
     return snapshot
 
 
-def fetch(user, packages):
+def fetch(user, packages, upstream_repos):
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         raise DataError("set GITHUB_TOKEN")
-    upstream = f"is:pr is:merged is:public author:{user} -user:{user}"
-    variables = {"login": user, "merged": upstream, "prs": f"is:pr is:public author:{user}",
+    elsewhere = f"is:public author:{user} -user:{user}"
+    variables = {"login": user, "merged": f"is:pr is:merged {elsewhere}", "open": f"is:pr is:open {elsewhere}",
+                 "prs": f"is:pr is:public author:{user}",
                  "issues": f"is:issue is:public author:{user}"}
-    reply = request_json(f"{API}/graphql", token, {"query": QUERY, "variables": variables})
+    reply = request_json(f"{API}/graphql", token, {"query": build_query(upstream_repos), "variables": variables})
     if reply.get("errors"):
         raise DataError("; ".join(error["message"] for error in reply["errors"]))
     search = urllib.parse.urlencode({"q": f"author:{user} is:public", "per_page": 1})

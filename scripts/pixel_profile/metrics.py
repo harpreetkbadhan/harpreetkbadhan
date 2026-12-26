@@ -63,14 +63,20 @@ def clip(text, width):
     return text if len(text) <= width else text[:width - 1].rstrip() + "…"
 
 
+def visible(text):
+    """Length without the ` marks around code."""
+    return len(text.replace("`", ""))
+
+
 def wrap(text, width, max_lines):
     lines = [""]
     for word in text.split():
         joined = f"{lines[-1]} {word}".strip()
-        lines = [*lines[:-1], joined] if len(joined) <= width else [*lines, word]
-    if len(lines) <= max_lines:
-        return [clip(line, width) for line in lines]
-    return [*lines[:max_lines - 1], clip(" ".join(lines[max_lines - 1:]), width)]
+        lines = [*lines[:-1], joined] if visible(joined) <= width else [*lines, word]
+    if len(lines) <= max_lines and all(visible(line) <= width for line in lines):
+        return lines
+    plain = [line.replace("`", "") for line in lines]
+    return [clip(line, width) for line in [*plain[:max_lines - 1], " ".join(plain[max_lines - 1:])]]
 
 
 def pr_title(title):

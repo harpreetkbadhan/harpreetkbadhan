@@ -28,6 +28,64 @@ MILESTONES = [
 # ECC #4318 carries my commits from #4163 and #4169.
 EXTRA_MERGED = [("affaan-m/ECC", 4318)]
 
+
+class Upstream(NamedTuple):
+    repo: str
+    name: str
+    fixes: list  # (pull request number, what it fixed); `code` is shown brighter
+
+    @property
+    def key(self):
+        return self.repo.split("/")[1]
+
+
+# After a change here run: PYTHONPATH=scripts python3 -m pixel_profile.readme
+UPSTREAM = [
+    Upstream("expo/eas-cli", "EAS CLI", [
+        (4983, "no more crash when `CI` is set to anything other than `true`, `false`, `1` or `0`"),
+    ]),
+    Upstream("react/react-native", "React Native", [
+        (60323, "iOS: no more NaN sent to CoreGraphics for an outset `boxShadow` with a negative spread on small views"),
+    ]),
+    Upstream("affaan-m/ECC", "ECC", [
+        (4318, "Codex now launches on Windows from npm and pnpm installs, in the order `cmd.exe` would use, without passing prompts through a shell"),
+    ]),
+    Upstream("invertase/react-native-firebase", "React Native Firebase", [
+        (9529, "turning Crashlytics collection on or off now reaches the native SDK immediately"),
+        (9524, "storage, messaging and app-check types now resolve from their `types/*` paths"),
+    ]),
+    Upstream("taskforcesh/bullmq", "BullMQ", [
+        (5271, "document that `attemptsMade` counts completed attempts too, and how that differs from Bull"),
+    ]),
+    Upstream("react-native-netinfo/react-native-netinfo", "NetInfo", [
+        (825, "Android apps no longer require Wi-Fi hardware, so Play doesn't hide them from devices without it"),
+    ]),
+    Upstream("payloadcms/payload", "Payload", [
+        (19963, "a failed `COMMIT` in the Drizzle adapters now rejects instead of reporting success"),
+    ]),
+    Upstream("thedotmack/claude-mem", "claude-mem", [
+        (6516, "a setting that turns off the paid condense call for oversized tool output"),
+        (6518, "document what the observer output cap does on each provider"),
+        (6520, "keep Claude Code's own error notices out of condensed text and wrap-ups"),
+        (6624, "give observer sessions a fixed title so each condense call skips a second ~12k-token title request"),
+    ]),
+    Upstream("expo/expo", "expo/expo", [
+        (54163, "`/_expo/debugger` no longer stops the dev server behind a packager hostname"),
+    ]),
+    Upstream("mjmirza/app-store-compliance", "app-store-compliance", [
+        (2375, "skip JS and TS test files"),
+        (2376, "recognise React Native and Expo Sign in with Apple"),
+        (2398, "name the string that fired, skip CI and e2e text"),
+        (2421, "ignore hosts quoted in code comments"),
+        (2423, "catch staging hosts in single-quoted and template-literal JS strings"),
+    ]),
+    Upstream("Nano-Collective/nanocoder", "nanocoder", [
+        (2364, "placeholder API key only for local providers"),
+        (2367, "price models by exact id only"),
+        (2442, "keep session cost totals when a call has no price"),
+    ]),
+]
+
 STACK = [
     ("Mobile", ["React Native", "Expo", "TypeScript", "Swift", "Kotlin", "Hermes + New Arch", "Reanimated"]),
     ("Web", ["React", "Next.js", "Tailwind CSS", "TanStack Query", "Zustand", "Turborepo"]),
