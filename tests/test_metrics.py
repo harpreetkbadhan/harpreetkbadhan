@@ -73,6 +73,10 @@ class Text(unittest.TestCase):
         self.assertTrue(lines[1].endswith("…"))
         self.assertTrue(all(len(line) <= 9 for line in lines))
 
+    def test_wrap_does_not_count_code_marks(self):
+        self.assertEqual(metrics.wrap("set `CI` to `true`", 14, 2), ["set `CI` to `true`"])
+        self.assertNotIn("`", metrics.wrap("a `very` long line that `will` not fit", 10, 1)[0])
+
     def test_pr_title(self):
         self.assertEqual(metrics.pr_title("fix(app)!: export types"), "export types")
         self.assertEqual(metrics.pr_title("[eas-cli] Stop crashing"), "Stop crashing")

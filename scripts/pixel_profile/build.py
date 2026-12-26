@@ -7,14 +7,15 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from . import config, github_data
-from .cards import activity, intro, projects, work
+from .cards import activity, intro, projects, upstream, work
 
 
 def render_all(snapshot):
     return {
         "hero": intro.hero(), **intro.links(), "log": intro.log(snapshot), "stack": intro.stack(),
         "stats": activity.stats(snapshot), "streak": activity.streak(snapshot), "push": activity.push(snapshot),
-        "merged": projects.merged_heading(snapshot), "projects": projects.heading(), **projects.cards(snapshot),
+        "merged": projects.merged_heading(snapshot), **upstream.cards(snapshot), "review": upstream.review(snapshot),
+        "projects": projects.heading(), **projects.cards(snapshot),
         "budgetsum": work.budgetsum(), "clients": work.clients(), "agents": work.agents(),
     }
 
@@ -36,7 +37,7 @@ def main():
     args = parser.parse_args()
     try:
         snapshot = json.loads(args.snapshot.read_text(encoding="utf-8")) if args.snapshot else \
-            github_data.fetch(config.USER, [p.npm for p in config.PROJECTS if p.npm])
+            github_data.fetch(config.USER, [p.npm for p in config.PROJECTS if p.npm], [p.repo for p in config.UPSTREAM])
     except (github_data.DataError, urllib.error.URLError, TimeoutError) as error:
         sys.exit(f"error: {error}. Nothing was written.")
     if args.save:

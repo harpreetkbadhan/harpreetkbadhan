@@ -4,7 +4,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from pixel_profile import config
+from pixel_profile import config, readme
 from pixel_profile.build import render_all
 from tests.sample import make_snapshot, make_weeks
 
@@ -26,7 +26,8 @@ class Cards(unittest.TestCase):
         cls.cards = render_all(make_snapshot())
 
     def test_expected_cards(self):
-        expected = {"hero", "log", "stack", "stats", "streak", "merged", "projects", "budgetsum", "clients", "agents", "push"}
+        expected = {"hero", "log", "stack", "stats", "streak", "merged", "projects", "budgetsum", "clients", "agents", "push", "review"}
+        expected |= {f"upstream-{project.key}" for project in config.UPSTREAM}
         expected |= {f"link-{link.key}" for link in config.LINKS} | {f"project-{p.repo}" for p in config.PROJECTS}
         self.assertEqual(set(self.cards), expected)
 
@@ -81,6 +82,30 @@ class Cards(unittest.TestCase):
         self.assertIn("#9529", self.cards["log"])
         self.assertIn(f"{20 + len(config.EXTRA_MERGED)} pull requests", self.cards["merged"])
 
+    def test_upstream_cards_show_every_fix_in_full(self):
+        for project in config.UPSTREAM:
+            words = " ".join("".join(node.itertext()) for node in ET.fromstring(self.cards[f"upstream-{project.key}"]).iter(f"{SVG}text"))
+            with self.subTest(project.repo):
+                self.assertNotIn("…", words)
+                self.assertNotIn("`", words)
+                for number, about in project.fixes:
+                    self.assertIn(f"#{number}", words)
+                    self.assertIn(about.replace("`", "").split()[-1], words)
+        self.assertIn("127k", self.cards["upstream-react-native"])
+
+    def test_a_newly_merged_pull_request_joins_its_project_card(self):
+        new = {"repo": "expo/eas-cli", "number": 5999, "date": "2026-12-27", "sha": "fffffff", "title": "fix(cli): handle `odd` <names>"}
+        snapshot = make_snapshot(merged=[new, *make_snapshot()["merged"]])
+        card = render_all(snapshot)["upstream-eas-cli"]
+        self.assertIn("#5999", card)
+        self.assertIn("handle odd &lt;names&gt;", card)
+
+    def test_review_card_groups_open_pull_requests(self):
+        words = ["".join(node.itertext()) for node in ET.fromstring(self.cards["review"]).iter(f"{SVG}text")]
+        self.assertIn("3 open pull requests", words)
+        self.assertIn("2 PRs", words)
+        self.assertIn("#5006", words)
+
     def test_titles_from_github_are_escaped(self):
         self.assertNotIn("<wifi>", self.cards["log"])
 
@@ -88,7 +113,7 @@ class Cards(unittest.TestCase):
 class QuietYear(unittest.TestCase):
     def test_renders_with_no_activity(self):
         weeks = [[{**d, "count": 0, "level": 0} for d in week] for week in make_weeks()]
-        snapshot = make_snapshot(contributions={"total": 0, "weeks": weeks}, merged=[], languages={}, repos={}, downloads={},
+        snapshot = make_snapshot(contributions={"total": 0, "weeks": weeks}, merged=[], languages={}, repos={}, downloads={}, upstream_stars={}, open=[],
                                  counts=dict.fromkeys(("commits", "prs", "issues", "upstream", "repos", "stars"), 0))
         for name, svg in render_all(snapshot).items():
             with self.subTest(name):
@@ -101,6 +126,12 @@ class Readme(unittest.TestCase):
         used = set(re.findall(r"/cards/([\w-]+)\.svg", README.read_text(encoding="utf-8")))
         self.assertTrue(used)
         self.assertEqual(used - set(render_all(make_snapshot())), set())
+
+    def test_merged_section_matches_the_config(self):
+        self.assertIn(readme.merged_section(), README.read_text(encoding="utf-8"))
+
+    def test_no_badges_in_another_style(self):
+        self.assertNotIn("img.shields.io", README.read_text(encoding="utf-8"))
 
     def test_every_image_has_alt_text(self):
         for tag in re.findall(r"<img [^>]*>", README.read_text(encoding="utf-8")):

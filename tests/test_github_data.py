@@ -17,6 +17,8 @@ def response():
         "user": {"contributionsCollection": {"contributionCalendar": {"totalContributions": 4, "weeks": [{"contributionDays": [day]}]}},
                  "repositories": {"totalCount": 2, "nodes": [repo, own]}},
         "merged": {"issueCount": 2, "nodes": [{**pr, "mergedAt": "2026-12-01T00:00:00Z", "number": 2}, pr]},
+        "open": {"nodes": [{"number": 7, "repository": {"nameWithOwner": "c/d"}}, {}]},
+        "up0": {"nameWithOwner": "a/b", "stargazerCount": 12}, "up1": None,
         "prs": {"issueCount": 87}, "issues": {"issueCount": 44},
     }
 
@@ -31,6 +33,18 @@ class Snapshot(unittest.TestCase):
 
     def test_the_profile_repo_does_not_count_as_a_language(self):
         self.assertEqual(gd.to_snapshot(response(), 1, {}, "me")["languages"], {"TypeScript": 10})
+
+    def test_open_pull_requests_and_upstream_stars(self):
+        snap = gd.to_snapshot(response(), 1, {}, "me")
+        self.assertEqual(snap["open"], [{"repo": "c/d", "number": 7}])
+        self.assertEqual(snap["upstream_stars"], {"a/b": 12})
+
+    def test_query_asks_for_each_upstream_repo(self):
+        query = gd.build_query(["a/b", "c/d.e"])
+        self.assertIn('up0: repository(owner: "a", name: "b")', query)
+        self.assertIn('up1: repository(owner: "c", name: "d.e")', query)
+        with self.assertRaises(ValueError):
+            gd.build_query(['a/b") { x }'])
 
     def test_missing_user_fails(self):
         with self.assertRaises(gd.DataError):
